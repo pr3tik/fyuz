@@ -71,16 +71,19 @@ function main() {
     const state = readStateSafe(statePath);
     if (!state) return;
     const spent = state.spent || 0;
+    const reserved = state.reserved ? Object.values(state.reserved).reduce((a, b) => a + b, 0) : 0;
+    const inFlight = spent + reserved;
     const calls = state.calls ? state.calls.length : 0;
     process.stderr.write(
-      `\r\x1b[2Kfyuz [${session}] $${spent.toFixed(4)} / $${cap.toFixed(2)} spent (${calls} call${calls === 1 ? "" : "s"})`
+      `\r\x1b[K` +
+        `fyuz [${session}] $${inFlight.toFixed(4)} / $${cap.toFixed(2)} spent (${calls} call${calls === 1 ? "" : "s"})`
     );
   }
 
-  const interval = setInterval(renderProgress, 250);
+  const interval = process.stderr.isTTY ? setInterval(renderProgress, 250) : null;
 
   function cleanup() {
-    clearInterval(interval);
+    if (interval) clearInterval(interval);
     try {
       fs.unlinkSync(statePath);
     } catch {}

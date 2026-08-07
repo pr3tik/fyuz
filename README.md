@@ -75,7 +75,11 @@ fyuz log --since 7d --by label
 ## What it does not do
 
 - **Does not proxy through our servers.** `fyuz` runs locally. Your keys and prompts never leave your machine.
-- **Does not estimate.** Costs are computed from actual token counts in API responses, not predicted from input length.
+- **Estimates to reserve, reports actuals.** Before each request, `fyuz` reserves a
+  pessimistic worst-case cost so concurrent requests can't all slip past the cap.
+  Once the response lands, the reservation is replaced with the real cost computed
+  from the token counts the API returns. Reserved figures gate; reported figures
+  are actual.
 - **Does not replace your provider dashboard.** It enforces and attributes. Reconcile against the real invoice.
 - **Does not support every provider.** Anthropic and OpenAI at launch. Others as they're requested.
 
@@ -87,6 +91,8 @@ fyuz log --since 7d --by label
 - **Node children only.** Python/Go subprocesses aren't intercepted — the mechanism relies on `NODE_OPTIONS=--require` and the child's global `fetch`.
 - **Depends on the SDK using global `fetch`.** Verified against `@anthropic-ai/sdk`.
 - **Prices are hardcoded** in `lib/pricing.json` and will drift as providers change them.
+- Cost is reserved pessimistically before each request and reconciled against actual usage on response. Under heavy concurrency this can block requests slightly before the cap is truly reached.
+- **Concurrency is closed within a single Node process, not across processes.** Reservations are written synchronously (no `await` between the read and the write), so concurrent requests from one process can't tear the same read-modify-write. Two separate processes sharing a session could still interleave between their own sync read and write — the window is microseconds, not the seconds it was before, but it isn't zero. No file locking in v0.1.
 
 ---
 

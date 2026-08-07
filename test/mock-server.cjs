@@ -1,6 +1,5 @@
 const http = require("node:http");
 
-const DEFAULT_INPUT_TOKENS = 1000;
 const DEFAULT_OUTPUT_TOKENS = 500;
 
 function readBody(req) {
@@ -87,7 +86,7 @@ const server = http.createServer(async (req, res) => {
 
     const inputTokens = req.headers["x-mock-input-tokens"]
       ? Number(req.headers["x-mock-input-tokens"])
-      : DEFAULT_INPUT_TOKENS;
+      : Math.ceil(raw.length / 4);
     const outputTokens = req.headers["x-mock-output-tokens"]
       ? Number(req.headers["x-mock-output-tokens"])
       : DEFAULT_OUTPUT_TOKENS;

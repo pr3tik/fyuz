@@ -1,1 +1,92 @@
 # fyuz
+
+**A fuse for your API spend.** Hard caps and per-session attribution for LLM calls.
+
+Your provider's spending limit is an alert, not a brake. `fyuz` sits between your code and the API and kills requests when the cap is hit — before the money is gone, not after.
+
+---
+
+## Why
+
+Provider-side cost controls were designed for pre-AI cloud usage, and they fail in the ways that matter most:
+
+- A developer set a $250 cap and received a $10,138 bill overnight.
+- An AWS customer with anomaly detection enabled was charged $30,141 for a single Bedrock inference run. No alert ever fired.
+- Teams four months into 2026 discovered they were 3x over their entire annual token budget.
+
+The common thread isn't that the models are expensive. It's that spend was **observable after the fact and unenforceable in the moment**, and nobody could see which session, repo, or person was responsible until the invoice arrived.
+
+A fuse doesn't warn you about the current. It breaks the circuit.
+
+---
+
+## Install
+
+```bash
+npm install -g fyuz
+```
+
+## Usage
+
+Wrap any command that makes LLM API calls:
+
+```bash
+fyuz --cap 5.00 -- npm run agent
+```
+
+```
+fyuz  session 7f2a91  cap $5.00
+  ├─ claude-sonnet-4-6    142 calls   $3.18
+  └─ gpt-5.1               18 calls   $0.42
+     total $3.60 / $5.00  ████████░░  72%
+```
+
+When the cap is reached, the next request is refused and the wrapped process gets a non-zero exit:
+
+```
+fyuz  BLOWN  $5.02 / $5.00
+fyuz  request blocked — session 7f2a91 terminated
+```
+
+### Persistent config
+
+`fyuz.json` in your project root:
+
+```json
+{
+  "cap": 25.00,
+  "period": "daily",
+  "label": "checkout-refactor",
+  "onBreach": "block"
+}
+```
+
+`onBreach` accepts `block` (refuse the request) or `warn` (log and continue).
+
+### Session history
+
+```bash
+fyuz log
+fyuz log --since 7d --by label
+```
+
+---
+
+## What it does not do
+
+- **Does not proxy through our servers.** `fyuz` runs locally. Your keys and prompts never leave your machine.
+- **Does not estimate.** Costs are computed from actual token counts in API responses, not predicted from input length.
+- **Does not replace your provider dashboard.** It enforces and attributes. Reconcile against the real invoice.
+- **Does not support every provider.** Anthropic and OpenAI at launch. Others as they're requested.
+
+---
+
+## Status
+
+Early. Built because provider caps don't hold and I wanted one that does.
+
+If it breaks, open an issue — I read all of them.
+
+## License
+
+MIT

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "description": "A fuse for your API spend. Hard caps for LLM calls.",
   "bin": {
-    "fyuz": "./bin/fyuz.js"
+    "fyuz": "bin/fyuz.js"
   },
   "files": [
     "bin",
@@ -18,7 +18,10 @@
     "cli"
   ],
   "license": "MIT",
-  "repository": "github:pr3tik/fyuz",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pr3tik/fyuz.git"
+  },
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.116.0"
   }

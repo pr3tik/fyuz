@@ -81,6 +81,15 @@ fyuz log --since 7d --by label
 
 ---
 
+## Known limitations
+
+- **Cap is enforced at request granularity.** An in-flight request completes even after the cap is crossed, so spend can overshoot by one call. It's a fuse, not a mid-request ceiling.
+- **Node children only.** Python/Go subprocesses aren't intercepted — the mechanism relies on `NODE_OPTIONS=--require` and the child's global `fetch`.
+- **Depends on the SDK using global `fetch`.** Verified against `@anthropic-ai/sdk`.
+- **Prices are hardcoded** in `lib/pricing.json` and will drift as providers change them.
+
+---
+
 ## Status
 
 Early. Built because provider caps don't hold and I wanted one that does.

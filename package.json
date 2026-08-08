@@ -1,9 +1,9 @@
 {
-  "name": "fyuz",
-  "version": "0.1.0",
+  "name": "burnix",
+  "version": "0.2.0",
   "description": "A fuse for your API spend. Hard caps for LLM calls.",
   "bin": {
-    "fyuz": "bin/fyuz.js"
+    "burnix": "./bin/burnix.js"
   },
   "files": [
     "bin",
@@ -18,10 +18,7 @@
     "cli"
   ],
   "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/pr3tik/fyuz.git"
-  },
+  "repository": "github:pr3tik/burnix",
   "devDependencies": {
     "@anthropic-ai/sdk": "^0.116.0"
   }

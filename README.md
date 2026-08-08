@@ -23,8 +23,10 @@ A fuse doesn't warn you about the current. It breaks the circuit.
 ## Install
 
 ```bash
-npm install -g fyuz
+npm install -g @fyuz/cli
 ```
+
+The package is `@fyuz/cli`; the command it installs is still `fyuz` — nothing about usage changes.
 
 ## Usage
 
@@ -33,6 +35,10 @@ Wrap any command that makes LLM API calls:
 ```bash
 fyuz --cap 5.00 -- npm run agent
 ```
+
+**PowerShell note:** PowerShell treats a bare `--` as its own separator. Either quote it
+(`fyuz --cap 5.00 "--" npm run agent`) or omit it entirely — `fyuz --cap 5.00 npm run agent`
+works too.
 
 ```
 fyuz  session 7f2a91  cap $5.00

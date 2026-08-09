@@ -21,7 +21,7 @@ The common thread isn't that models are expensive. It's that spend was **observa
 ## Install
 
 ```bash
-npm install -g burnix
+npm install -g @burnix/cli
 ```
 
 ## Usage

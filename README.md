@@ -36,8 +36,14 @@ burnix --cap 5.00 -- npm run agent
 burnix  session 7f2a91  cap $5.00
   ├─ claude-sonnet-4-6    142 calls   $3.18
   └─ gpt-5.1               18 calls   $0.42
-     total $3.60 / $5.00  ████████░░  72%
+     total $3.60 / $5.00  ███████▒░░  72% (+$0.30 in flight)
 ```
+
+The bar has two segments: solid for settled spend, a lighter shade for cost
+still reserved on in-flight requests. The percentage is settled spend only —
+reservations are pessimistic and don't inflate the headline number, but they
+do count toward the cap, so the shaded segment is how much closer they're
+pushing you to it.
 
 When the cap is reached, the next request is refused and the wrapped process exits non-zero:
 
@@ -45,6 +51,21 @@ When the cap is reached, the next request is refused and the wrapped process exi
 burnix  CAP REACHED  $5.02 / $5.00
 burnix  request blocked — session 7f2a91 terminated
 ```
+
+### With Claude Code
+
+    burnix --cap 10.00 -- claude
+
+### Watch first, cap later
+
+    burnix --watch -- npm run agent
+
+Tracks spend without blocking anything. Useful for finding out what your
+agent actually costs before you set a limit.
+
+## Demo
+
+![burnix demo](demo/demo.gif)
 
 ## Concurrency
 

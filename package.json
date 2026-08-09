@@ -1,9 +1,13 @@
 {
-  "name": "burnix",
-  "version": "0.2.0",
+  "name": "@burnix/cli",
+  "version": "0.3.0",
   "description": "A fuse for your API spend. Hard caps for LLM calls.",
   "bin": {
     "burnix": "./bin/burnix.js"
+  },
+  "scripts": {
+    "demo": "node bin/burnix.js --cap 0.002 -- node demo/demo.cjs",
+    "demo:gif": "node demo/capture.cjs && node demo/render-gif.cjs"
   },
   "files": [
     "bin",
@@ -20,6 +24,8 @@
   "license": "MIT",
   "repository": "github:pr3tik/burnix",
   "devDependencies": {
-    "@anthropic-ai/sdk": "^0.116.0"
+    "@anthropic-ai/sdk": "^0.116.0",
+    "@napi-rs/canvas": "^1.0.3",
+    "gifenc": "^1.0.3"
   }
 }

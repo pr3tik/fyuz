@@ -63,7 +63,7 @@ burnix  request blocked — session 7f2a91 terminated
 Tracks spend without blocking anything. Useful for finding out what your
 agent actually costs before you set a limit.
 
-## Demo
+## Burnix
 
 ![burnix demo](demo/demo.gif)
 
